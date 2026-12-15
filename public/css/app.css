@@ -782,3 +782,14 @@ input[aria-invalid="true"] {
     opacity: .5;
     cursor: not-allowed;
 }
+
+/* Fichiers */
+.fichier-card {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.fichier-titre {
+    margin: 32px 0 12px;
+    font-size: 1.2rem;
+}

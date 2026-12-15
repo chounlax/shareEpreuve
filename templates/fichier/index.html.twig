@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes fichiers · ProjetAS{% endblock %}
+
+{% block body %}
+<section class="container admin-page">
+    <div class="admin-head">
+        <div>
+            <h1>Mes fichiers</h1>
+            <p class="subtitle">{{ mesFichiers|length }} fichier{{ mesFichiers|length > 1 ? 's' }}</p>
+        </div>
+    </div>
+
+    <div class="card fichier-card">
+        {{ form_start(form, {'attr': {'data-fichier-validation': ''}}) }}
+            <div class="form-group">
+                {{ form_label(form.fichier) }}
+                {{ form_widget(form.fichier) }}
+                <div class="form-error">{{ form_errors(form.fichier) }}{{ form_errors(form) }}</div>
+                <div class="muted small">{{ form_help(form.fichier) }}</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+        {{ form_end(form) }}
+    </div>
+
+    <div class="card table-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Taille</th>
+                    <th>Envoyé le</th>
+                    <th>Partagé avec</th>
+                    <th class="actions-col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fichier in mesFichiers %}
+                    <tr>
+                        <td><a href="{{ path('app_fichier_download', {id: fichier.id}) }}" class="strong-link">{{ fichier.nomOriginal }}</a></td>
+                        <td>{{ fichier.tailleLisible }}</td>
+                        <td>{{ fichier.dateEnvoi|date('d/m/Y à H:i', 'Europe/Paris') }}</td>
+                        <td>
+                            {% if fichier.partageAvec is empty %}
+                                <span class="muted">Personne</span>
+                            {% else %}
+                                {{ fichier.partageAvec|length }} personne{{ fichier.partageAvec|length > 1 ? 's' }}
+                            {% endif %}
+                        </td>
+                        <td class="actions-col">
+                            <div class="row-actions">
+                                <a href="{{ path('app_fichier_share', {id: fichier.id}) }}" class="btn btn-small btn-outline">Partager</a>
+                                <form method="post" action="{{ path('app_fichier_delete', {id: fichier.id}) }}" onsubmit="return confirm('Supprimer définitivement ce fichier ?')">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-fichier' ~ fichier.id) }}">
+                                    <button class="btn btn-small btn-danger">Supprimer</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">Vous n'avez pas encore envoyé de fichier.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="fichier-titre">Partagés avec moi</h2>
+    <div class="card table-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Taille</th>
+                    <th>Propriétaire</th>
+                    <th>Envoyé le</th>
+                    <th class="actions-col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fichier in fichiersPartages %}
+                    <tr>
+                        <td>{{ fichier.nomOriginal }}</td>
+                        <td>{{ fichier.tailleLisible }}</td>
+                        <td>{{ fichier.proprietaire.nomComplet }}</td>
+                        <td>{{ fichier.dateEnvoi|date('d/m/Y à H:i', 'Europe/Paris') }}</td>
+                        <td class="actions-col">
+                            <div class="row-actions">
+                                <a href="{{ path('app_fichier_download', {id: fichier.id}) }}" class="btn btn-small btn-outline">Télécharger</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">Personne n'a encore partagé de fichier avec vous.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ app.request.basePath }}/js/formFichier.js" defer></script>
+{% endblock %}

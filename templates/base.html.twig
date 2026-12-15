@@ -47,6 +47,7 @@
 						<a href="{{ path('app_register') }}" class="btn btn-primary">S'inscrire</a>
 					{% else %}
 						<a href="{{ path('app_profile') }}" class="nav-link {{ route starts with 'app_profile' or route == 'app_change_password' ? 'active' }}">Profil</a>
+                                                <a href="{{ path('app_fichier_index') }}" class="nav-link {{ route starts with 'app_fichier' ? 'active' }}">Mes fichiers</a>
 						{% if is_granted('ROLE_ADMIN') %}
 							<a href="{{ path('admin_user_index') }}" class="nav-link {{ route starts with 'admin_' ? 'active' }}">Administration</a>
 						{% endif %}
