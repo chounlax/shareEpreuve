@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Partager un fichier · ProjetAS{% endblock %}
+
+{% block body %}
+<section class="auth-page">
+    <div class="card auth-card wide">
+        <p class="breadcrumb"><a href="{{ path('app_fichier_index') }}">← Mes fichiers</a></p>
+        <h1>Partager un fichier</h1>
+        <p class="subtitle">{{ fichier.nomOriginal }} ({{ fichier.tailleLisible }})</p>
+
+        {{ form_start(form, {'attr': {'data-fichier-validation': ''}}) }}
+            <div class="form-error">{{ form_errors(form) }}</div>
+            <div class="form-group">
+                {{ form_label(form.email) }}
+                {{ form_widget(form.email) }}
+                <div class="form-error">{{ form_errors(form.email) }}</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Partager</button>
+        {{ form_end(form) }}
+
+        <h2 class="fichier-titre">Personnes ayant accès</h2>
+        <table class="table">
+            <tbody>
+                {% for personne in fichier.partageAvec %}
+                    <tr>
+                        <td>{{ personne.nomComplet }}<br><span class="muted small">{{ personne.email }}</span></td>
+                        <td class="actions-col">
+                            <form method="post" action="{{ path('app_fichier_unshare', {id: fichier.id, userId: personne.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('unshare' ~ fichier.id) }}">
+                                <button class="btn btn-small btn-danger">Retirer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td class="muted">Ce fichier n'est partagé avec personne.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ app.request.basePath }}/js/formFichier.js" defer></script>
+{% endblock %}
