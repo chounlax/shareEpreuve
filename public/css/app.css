@@ -585,6 +585,7 @@ ul li.form-error-message,
 .form-check+.terms-error {
     margin: -14px 0 18px;
 }
+
 /* ---------- Messages flash ---------- */
 
 .flash-zone {
@@ -761,4 +762,23 @@ ul li.form-error-message,
 
 .choice-list .form-check {
     margin: 0;
+}
+
+/* Message d'erreur affiché par formProfile.js sous un champ invalide */
+.erreur-js {
+    display: block;
+    margin-top: 4px;
+    color: var(--danger);
+    font-size: .85rem;
+}
+
+/* Champ marqué invalide par le JS (aria-invalid="true") : bordure rouge */
+input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+/* Bouton bloqué par le JS : plus pâle, et curseur « interdit » */
+.btn-primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }

@@ -4,11 +4,11 @@
 // Une règle (expression régulière) par champ.
 // Le nom de chaque règle doit être le même que le data-validate du champ.
 const patterns = {
-    prenom: /^[\p{L}\p{M} '\u2019-]+$/u, // lettres, accents, espace, apostrophe, tiret
-    nom: /^[\p{L}\p{M} '\u2019-]+$/u,
-    adresse: /^[\p{L}\p{M}0-9 '\u2019.,-]+$/u, // en plus : chiffres, point, virgule
+    prenom: /^[\p{L}\p{M} '\u2019-]{2,55}$/u, // lettres, accents, espace, apostrophe, tiret
+    nom: /^[\p{L}\p{M} '\u2019-]{2,55}$/u,
+    adresse: /^[\p{L}\p{M}0-9 '\u2019.,-]{5,100}$/u, // en plus : chiffres, point, virgule
     codePostal: /^\d{5}$/, // exactement 5 chiffres
-    ville: /^[\p{L}\p{M} '\u2019-]+$/u,
+    ville: /^[\p{L}\p{M} '\u2019-]{1,55}$/u,
 };
 
 // Message affiché sous un champ invalide
