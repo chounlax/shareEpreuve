@@ -27,6 +27,43 @@ class HabilitationsTest extends ApplicationTestCase
         $this->assertResponseRedirects('/login');
     }
 
+    // Test 5 bis – Accès à l'espace modérateur (hiérarchie des rôles)
+    public function testModerateurAccedeAMod(): void
+    {
+        $this->connecterEn('mod@test.fr');
+        $this->client->request('GET', '/mod/utilisateurs');
+        $this->assertResponseIsSuccessful();
+    }
+
+    public function testAdministrateurAccedeAMod(): void
+    {
+        // ROLE_ADMIN hérite de ROLE_MOD
+        $this->connecterEn('admin@test.fr');
+        $this->client->request('GET', '/mod/utilisateurs');
+        $this->assertResponseIsSuccessful();
+    }
+
+    public function testAliceRecoitUne403SurMod(): void
+    {
+        $this->connecterEn('alice@test.fr');
+        $this->client->request('GET', '/mod/utilisateurs');
+        $this->assertResponseStatusCodeSame(403);
+    }
+
+    public function testModerateurRecoitUne403SurAdmin(): void
+    {
+        // moindre privilège : le modérateur n'a pas les droits de l'administrateur
+        $this->connecterEn('mod@test.fr');
+        $this->client->request('GET', '/admin/utilisateurs');
+        $this->assertResponseStatusCodeSame(403);
+    }
+
+    public function testVisiteurRedirigeSurMod(): void
+    {
+        $this->client->request('GET', '/mod/utilisateurs');
+        $this->assertResponseRedirects('/login');
+    }
+
     // Test 6 – Fonctionnalités d'administration
     public function testAdministrateurSuspendBob(): void
     {

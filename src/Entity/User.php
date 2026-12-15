@@ -23,6 +23,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public const ROLES = [
         'Utilisateur' => 'ROLE_USER',
+        'Modérateur' => 'ROLE_MOD',
         'Administrateur' => 'ROLE_ADMIN',
     ];
 
@@ -158,6 +159,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function isAdmin(): bool
     {
         return \in_array('ROLE_ADMIN', $this->getRoles(), true);
+    }
+
+    /**
+     * Libellé du rôle le plus élevé, pour l'affichage.
+     * getRoles() ne connaît pas la hiérarchie : on teste donc l'administrateur en premier.
+     */
+    public function getRoleLibelle(): string
+    {
+        $roles = $this->getRoles();
+        if (\in_array('ROLE_ADMIN', $roles, true)) {
+            return 'Administrateur';
+        }
+        if (\in_array('ROLE_MOD', $roles, true)) {
+            return 'Modérateur';
+        }
+
+        return 'Utilisateur';
     }
 
     /**
