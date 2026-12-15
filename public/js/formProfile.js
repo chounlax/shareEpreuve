@@ -4,20 +4,20 @@
 // Une règle (expression régulière) par champ.
 // Le nom de chaque règle doit être le même que le data-validate du champ.
 const patterns = {
-    prenom: /^[\p{L}\p{M} '\u2019-]{2,55}$/u, // lettres, accents, espace, apostrophe, tiret
-    nom: /^[\p{L}\p{M} '\u2019-]{2,55}$/u,
-    adresse: /^[\p{L}\p{M}0-9 '\u2019.,-]{5,100}$/u, // en plus : chiffres, point, virgule
+    prenom: /^[\p{L} '’-]{2,55}$/u, // 2 à 55 : lettres, espace, apostrophe ' ou ’, tiret
+    nom: /^[\p{L} '’-]{2,55}$/u,
+    adresse: /^.{5,100}$/u, // 5 à 100 caractères, comme côté serveur (pas de règle sur les caractères)
     codePostal: /^\d{5}$/, // exactement 5 chiffres
-    ville: /^[\p{L}\p{M} '\u2019-]{1,55}$/u,
+    ville: /^[\p{L} '’-]{1,55}$/u, // 1 à 55 : une ville peut s'appeler « Y » (Somme)
 };
 
 // Message affiché sous un champ invalide
 const messages = {
-    prenom: 'Le prénom ne doit contenir que des lettres.',
-    nom: 'Le nom ne doit contenir que des lettres.',
-    adresse: 'Adresse invalide.',
+    prenom: 'Le prénom doit contenir 2 à 55 lettres (espace, tiret et apostrophe acceptés).',
+    nom: 'Le nom doit contenir 2 à 55 lettres (espace, tiret et apostrophe acceptés).',
+    adresse: "L'adresse doit contenir 5 à 100 caractères.",
     codePostal: 'Le code postal doit contenir 5 chiffres.',
-    ville: 'La ville ne doit contenir que des lettres.',
+    ville: 'La ville doit contenir 1 à 55 lettres (espace, tiret et apostrophe acceptés).',
 };
 
 document.querySelectorAll('[data-profile-validation]').forEach(form => {

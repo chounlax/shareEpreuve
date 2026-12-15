@@ -50,15 +50,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 55)]
+    // Lettres (avec accents), espaces, tiret et apostrophe : ' (clavier) ou ’ (téléphone).
+    // Les mêmes règles sont reprises dans public/js/formProfile.js.
     #[Assert\NotBlank(message: 'Veuillez saisir votre nom.')]
     #[Assert\Length(min: 2, max: 55, minMessage: 'Le nom doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.')]
-    #[Assert\Regex(pattern: "/^[\p{L}\s'-]+$/u", message: 'Le nom contient des caractères invalides.')]
+    #[Assert\Regex(pattern: "/^[\p{L}\s'’-]+$/u", message: 'Le nom contient des caractères invalides.')]
     private ?string $nom = null;
 
     #[ORM\Column(length: 55)]
     #[Assert\NotBlank(message: 'Veuillez saisir votre prénom.')]
     #[Assert\Length(min: 2, max: 55, minMessage: 'Le prénom doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères.')]
-    #[Assert\Regex(pattern: "/^[\p{L}\s'-]+$/u", message: 'Le prénom contient des caractères invalides.')]
+    #[Assert\Regex(pattern: "/^[\p{L}\s'’-]+$/u", message: 'Le prénom contient des caractères invalides.')]
     private ?string $prenom = null;
 
     #[ORM\Column(length: 100)]
@@ -69,7 +71,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 55)]
     #[Assert\NotBlank(message: 'Veuillez saisir votre ville.')]
     #[Assert\Length(max: 55, maxMessage: 'La ville ne peut pas dépasser {{ limit }} caractères.')]
-    #[Assert\Regex(pattern: "/^[\p{L}\s'-]+$/u", message: 'La ville contient des caractères invalides.')]
+    #[Assert\Regex(pattern: "/^[\p{L}\s'’-]+$/u", message: 'La ville contient des caractères invalides.')]
     private ?string $ville = null;
 
     #[ORM\Column(length: 30)]
