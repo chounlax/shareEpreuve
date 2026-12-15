@@ -6,7 +6,7 @@
 <section class="auth-page">
     <div class="card auth-card">
         <h1>Modifier mon profil</h1>
-        {{ form_start(form) }}
+        {{ form_start(form, {'attr': {'data-profile-validation': ''}}) }}
             {{ form_row(form.prenom) }}
             {{ form_row(form.nom) }}
             {{ form_row(form.adresse) }}
@@ -17,4 +17,9 @@
         <p class="auth-footer"><a href="{{ path('app_profile') }}">Retour au profil</a></p>
     </div>
 </section>
+
+{% block javascripts %}
+    <script src="{{ app.request.basePath }}/js/formProfile.js" defer></script>
+{% endblock %}
+
 {% endblock %}

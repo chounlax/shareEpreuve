@@ -17,11 +17,11 @@ class ProfileFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('prenom', TextType::class, ['label' => 'Prénom'])
-            ->add('nom', TextType::class, ['label' => 'Nom'])
-            ->add('adresse', TextType::class, ['label' => 'Adresse'])
-            ->add('codePostal', TextType::class, ['label' => 'Code postal'])
-            ->add('ville', TextType::class, ['label' => 'Ville'])
+            ->add('prenom', TextType::class, ['label' => 'Prénom', 'attr' => ['data-validate' => 'prenom']])
+            ->add('nom', TextType::class, ['label' => 'Nom', 'attr' => ['data-validate' => 'nom']])
+            ->add('adresse', TextType::class, ['label' => 'Adresse', 'attr' => ['data-validate' => 'adresse']])
+            ->add('codePostal', TextType::class, ['label' => 'Code postal', 'attr' => ['data-validate' => 'codePostal']])
+            ->add('ville', TextType::class, ['label' => 'Ville', 'attr' => ['data-validate' => 'ville']])
         ;
     }
 
