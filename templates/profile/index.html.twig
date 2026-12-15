@@ -27,7 +27,7 @@
                 <div class="info-item"><dt>Nom</dt><dd>{{ user.nom }}</dd></div>
                 <div class="info-item"><dt>E-mail</dt><dd>{{ user.email }}</dd></div>
                 <div class="info-item"><dt>Mot de passe</dt><dd class="password-mask">••••••••</dd></div>
-                <div class="info-item"><dt>Rôle</dt><dd>{{ user.admin ? 'Administrateur' : 'Utilisateur' }}</dd></div>
+                <div class="info-item"><dt>Rôle</dt><dd>{{ user.roleLibelle }}</dd></div>
                 {% if user.createdAt %}
                     <div class="info-item"><dt>Membre depuis</dt><dd>{{ user.createdAt|date('d/m/Y') }}</dd></div>
                 {% endif %}

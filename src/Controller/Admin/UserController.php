@@ -35,7 +35,8 @@ final class UserController extends AbstractController
     public function index(UserRepository $userRepository): Response
     {
         return $this->render('admin/user/index.html.twig', [
-            'users' => $userRepository->findBy([], ['nom' => 'ASC', 'prenom' => 'ASC']),
+            // de l'inscription la plus récente à la plus ancienne
+            'users' => $userRepository->findBy([], ['createdAt' => 'DESC']),
         ]);
     }
 

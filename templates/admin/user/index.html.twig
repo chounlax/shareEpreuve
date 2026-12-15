@@ -19,6 +19,7 @@
                     <th>Nom</th>
                     <th>E-mail</th>
                     <th>Rôle</th>
+                    <th>Inscrit le</th>
                     <th>Statut</th>
                     <th>Dernière connexion</th>
                     <th class="actions-col">Actions</th>
@@ -31,12 +32,9 @@
                         <td><a href="{{ path('admin_user_show', {id: user.id}) }}" class="strong-link">{{ user.nomComplet }}</a></td>
                         <td>{{ user.email }}</td>
                         <td>
-                            {% if user.admin %}
-                                <span class="badge-role badge-admin">Administrateur</span>
-                            {% else %}
-                                <span class="badge-role">Utilisateur</span>
-                            {% endif %}
+                            <span class="badge-role {{ user.admin ? 'badge-admin' }}">{{ user.roleLibelle }}</span>
                         </td>
+                        <td>{{ user.createdAt ? user.createdAt|date('d/m/Y', 'Europe/Paris') : '—' }}</td>
                         <td>
                             {% if user.active %}
                                 <span class="status status-active">Actif</span>
@@ -63,7 +61,7 @@
                         </td>
                     </tr>
                 {% else %}
-                    <tr><td colspan="6">Aucun utilisateur.</td></tr>
+                    <tr><td colspan="7">Aucun utilisateur.</td></tr>
                 {% endfor %}
             </tbody>
         </table>

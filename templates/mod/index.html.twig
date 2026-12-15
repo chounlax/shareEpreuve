@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs · Modération{% endblock %}
+
+{% block body %}
+<section class="container admin-page">
+    <div class="admin-head">
+        <div>
+            <h1>Utilisateurs</h1>
+            <p class="subtitle">{{ users|length }} compte{{ users|length > 1 ? 's' }} · lecture seule</p>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>E-mail</th>
+                    <th>Rôle</th>
+                    <th>Inscrit le</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {# aucun bouton modifier / supprimer : le modérateur consulte seulement #}
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.nomComplet }}</td>
+                        <td>{{ user.email }}</td>
+                        <td><span class="badge-role {{ user.admin ? 'badge-admin' }}">{{ user.roleLibelle }}</span></td>
+                        <td>{{ user.createdAt ? user.createdAt|date('d/m/Y', 'Europe/Paris') : '—' }}</td>
+                        <td>
+                            {% if user.active %}
+                                <span class="status status-active">Actif</span>
+                            {% else %}
+                                <span class="status status-suspended">Suspendu</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">Aucun utilisateur.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
